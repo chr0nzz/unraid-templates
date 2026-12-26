@@ -12,6 +12,7 @@ VALID_DISPLAY = ('always', 'always-hide', 'advanced', 'advanced-hide', 'hidden')
 VALID_BOOL    = ('true', 'false')
 VALID_PATH_MODE = ('rw', 'ro', 'rw,slave', 'rw,shared', 'ro,slave', 'ro,shared')
 
+BLANK_MEANS_OFF = ('LOGIN_FAILURE_LIMIT', 'OTP_FAILURE_LIMIT', 'RESTART_LIMIT', 'RESTART_TOTAL_LIMIT')
 CLEARTEXT_OK = ('CROWDSEC_CLIENT_KEY', 'OTP_ENCRYPTION_KEY')
 
 
@@ -103,3 +104,9 @@ def test_the_icons_are_committed_not_linked_somewhere_else():
             f'{os.path.basename(path)} points its icon outside this repository'
         local = os.path.join(ROOT, icon.rsplit('/main/', 1)[1])
         assert os.path.exists(local), f'{icon} is not in the repository'
+
+@pytest.mark.parametrize('path', TEMPLATES, ids=os.path.basename)
+def test_no_limit_is_switched_off_by_a_blank_field(path):
+    for cfg in ET.parse(path).getroot().findall('Config'):
+        if cfg.get('Target') in BLANK_MEANS_OFF:
+            assert (cfg.text or '').strip() and cfg.text == cfg.get('Default'), f'{cfg.get("Target")} is blank'

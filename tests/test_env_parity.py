@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.environ.get('TRAEFIK_MANAGER_SRC', os.path.join(ROOT, '.traefik-manager'))
 
 RUNTIME_SUPPLIED = {'HOSTNAME', 'PATH', 'TZ', 'PWD', 'HOME', 'PATH_INFO', 'SCRIPT_NAME', 'REMOTE_ADDR'}
-NOT_FOR_UNRAID = {'CROWDSEC_STREAM_FRESH_SECONDS'}
+NOT_FOR_UNRAID = {'CROWDSEC_STREAM_FRESH_SECONDS', 'GIT_CONFIG_COUNT', 'GIT_SSH', 'GIT_SSH_COMMAND', 'NO_PROXY'}
 READ_INDIRECTLY = {'DOCKER_HOST', 'PLUGINS_DIR', 'ACCESS_LOG_PATH', 'ACME_JSON_PATH'}
 """DOCKER_HOST is read by the docker library, and PLUGINS_DIR, ACCESS_LOG_PATH and ACME_JSON_PATH
 through a table of names, so none shows up as a string literal next to environ.get."""
